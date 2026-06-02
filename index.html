@@ -6,8 +6,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>fokus</title>
   </head>
-  <body>
-    <h1>Fokus - um app pomodoro + todo list</h1>
+  <body style="background-color: black; color: white;">
+    <header>
+      <h1>
+        <img src="/logo.png" alt="">
+      </h1>
+    </header>
+    <main>
+      <section aria-label="Banner">
+        <h2>Otimize sua produtividade, mergulhe no que importa</h2>
+        <img src="/mode-1.png" alt="">
+      </section>
+      <section aria-label="Timer">
+        <div role="tablist" aria-label="Tipo de timer">
+          <button role="tab" type="button" aria-selected="true">
+            Foco
+          </button>
+          <button role="tab" type="button" aria-selected="false">
+            Descanso curto
+          </button>
+          <button role="tab" type="button" aria-selected="false">
+            Descanso longo
+          </button>
+        </div>
+        <span role="timer" aria-live="polite" aria-label="Tempo restante">
+          00:25
+        </span>
+        <label for="">
+          <input type="checkbox" id="toogle-music"> Música
+        </label>
+        <button>
+          Começar
+        </button>
+      </section>
+    </main>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
