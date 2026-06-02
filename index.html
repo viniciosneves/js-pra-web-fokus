@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>fokus</title>
   </head>
-  <body class="page">
+  <body class="page" data-mode="1">
     <a href="#main-content" class="skip-link">
       Pular para o conteúdo principal
     </a>
@@ -22,13 +22,13 @@
       </section>
       <section aria-label="Timer" class="timer-card">
         <div role="tablist" aria-label="Tipo de timer" class="timer-card__tabs">
-          <button class="timer-card__tab timer-card__tab--active" role="tab" type="button" aria-selected="true">
+          <button data-mode="1" class="timer-card__tab timer-card__tab--active" role="tab" type="button" aria-selected="true">
             Foco
           </button>
-          <button class="timer-card__tab" role="tab" type="button" aria-selected="false">
+          <button data-mode="2" class="timer-card__tab" role="tab" type="button" aria-selected="false">
             Descanso curto
           </button>
-          <button class="timer-card__tab" role="tab" type="button" aria-selected="false">
+          <button data-mode="3" class="timer-card__tab" role="tab" type="button" aria-selected="false">
             Descanso longo
           </button>
         </div>
@@ -37,8 +37,8 @@
             00:25
           </span>
         </div>
-        <label for="toogle-music" class="music-toggle">
-          <input type="checkbox" id="toogle-music" class="music-toggle__input"> Música
+        <label for="toggle-music" class="music-toggle">
+          <input type="checkbox" id="toggle-music" class="music-toggle__input"> Música
         </label>
         <form class="timer-card__form">
           <button class="button">
