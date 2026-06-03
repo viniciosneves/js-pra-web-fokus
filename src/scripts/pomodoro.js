@@ -1,3 +1,5 @@
+import { resetTimer } from "./timer"
+
 const tabs = document.querySelectorAll('.timer-card__tab')
 
 const page = document.querySelector('.page')
@@ -56,6 +58,8 @@ tabs.forEach(tab => {
 
 
         modeImage.setAttribute('src', imageModeSrc);
+
+        resetTimer(mode)
 
         event.currentTarget.disable = true;
         event.currentTarget.classList.add('timer-card__tab--active');
