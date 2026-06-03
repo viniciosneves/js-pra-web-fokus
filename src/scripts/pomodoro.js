@@ -4,7 +4,25 @@ const page = document.querySelector('.page')
 
 const modeImage = document.querySelector('.banner img')
 
+const bannerTitleText = document.querySelector('.banner__title--text')
+const bannerTitleHighlight = document.querySelector('.banner__title--highlight')
+
 let mode = 1
+
+const context = {
+    '1': {
+        title: 'Otimize sua produtividade,',
+        highlight: 'mergulhe no que importa'
+    },
+    '2': {
+        title: 'Que tal dar uma respirada?',
+        highlight: 'Faça uma pausa curta!'
+    },
+    '3': {
+        title: 'Hora de voltar à superfície.',
+        highlight: 'Faça uma pausa longa.'
+    }
+}
 
 tabs.forEach(tab => {
 
@@ -21,13 +39,27 @@ tabs.forEach(tab => {
             tab.setAttribute('aria-selected', false)
         })
 
+        // if (mode == 1) {
+        //     // fokus
+        // } else if (mode == 2) {
+        //     // short
+        // } else {
+        //     //long
+        // }
+
         const imageModeSrc = `/mode-${mode}.png`;
 
-        modeImage.setAttribute('src', imageModeSrc)
+        const modeContext = context[mode];
 
-        event.currentTarget.disable = true
-        event.currentTarget.classList.add('timer-card__tab--active')
-        event.currentTarget.setAttribute('aria-selected', true)
+        bannerTitleText.textContent = modeContext.title;
+        bannerTitleHighlight.textContent = modeContext.highlight;
+
+
+        modeImage.setAttribute('src', imageModeSrc);
+
+        event.currentTarget.disable = true;
+        event.currentTarget.classList.add('timer-card__tab--active');
+        event.currentTarget.setAttribute('aria-selected', true);
     })
     
 })
