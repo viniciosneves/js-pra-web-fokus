@@ -9,6 +9,7 @@ let mode = 1
 tabs.forEach(tab => {
 
     tab.addEventListener('click', (event) => {
+        debugger;
         console.log('elemento clicado', event.currentTarget)
 
         mode = event.currentTarget.dataset.mode
