@@ -15,19 +15,16 @@ const timerButtonIcon = document.querySelector('.timer-card__form .icon')
 const timerButton = timerForm.querySelector('.button')
 
 
-let seconds = 0;
+let remainingSeconds = FOCUS_TIME;
 let intervalId = null
 
 function startTimer() {
     timerButton.lastChild.textContent = 'Pausar'
     timerButtonIcon.classList.replace('icon--play', 'icon--pause')
     intervalId = setInterval(() => {
-        seconds = seconds + 1
-
-        console.log('Tempo decorrido', seconds)
-
+        remainingSeconds--
+        timerDisplay.textContent = formatTimer(remainingSeconds)
     }, 1000)
-    console.log('intervalId', intervalId)
 }
 
 function pauseTimer() {
@@ -61,8 +58,8 @@ function formatTimer(seconds) {
 
 // 1, 2 ou 3
 export function resetTimer(mode) {
-    const seconds = context[mode]
-    timerDisplay.textContent = formatTimer(seconds)
+    remainingSeconds = context[mode]
+    timerDisplay.textContent = formatTimer(remainingSeconds)
 }
 
 resetTimer(1)
