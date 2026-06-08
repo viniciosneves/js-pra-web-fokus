@@ -12,6 +12,32 @@ const timerDisplay = document.querySelector('.timer-card__time')
 const timerForm = document.querySelector('.timer-card__form')
 
 const timerButtonIcon = document.querySelector('.timer-card__form .icon')
+const timerButton = timerForm.querySelector('.button')
+
+
+
+timerForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    
+    const isRunning = timerButtonIcon.classList.contains('icon--pause')
+    console.log('timer esta executando?', isRunning)
+
+    if (isRunning) {
+        timerButtonIcon.classList.remove('icon--pause')
+        timerButtonIcon.classList.add('icon--play')
+
+        timerButton.lastChild.textContent = 'Começar'
+
+    } else {
+        timerButtonIcon.classList.add('icon--pause')
+        timerButtonIcon.classList.remove('icon--play')
+
+        timerButton.lastChild.textContent = 'Pausar'
+
+    }
+
+})
+
 
 function formatTimer(seconds) {
 
