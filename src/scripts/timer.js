@@ -15,36 +15,36 @@ const timerButtonIcon = document.querySelector('.timer-card__form .icon')
 const timerButton = timerForm.querySelector('.button')
 
 
+let seconds = 0;
+let intervalId = null
 
-timerForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    
-    const isRunning = timerButtonIcon.classList.contains('icon--pause')
-    console.log('timer esta executando?', isRunning)
-
-    let seconds = 0;
-
-    setInterval(() => {
+function startTimer() {
+    timerButton.lastChild.textContent = 'Pausar'
+    timerButtonIcon.classList.replace('icon--play', 'icon--pause')
+    intervalId = setInterval(() => {
         seconds = seconds + 1
 
         console.log('Tempo decorrido', seconds)
 
     }, 1000)
+    console.log('intervalId', intervalId)
+}
 
-    if (isRunning) {
-        timerButtonIcon.classList.remove('icon--pause')
-        timerButtonIcon.classList.add('icon--play')
+function pauseTimer() {
+    timerButton.lastChild.textContent = 'Começar'
+    timerButtonIcon.classList.replace('icon--pause', 'icon--play')
+    clearInterval(intervalId)
+    intervalId = null
+}
 
-        timerButton.lastChild.textContent = 'Começar'
 
+timerForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (intervalId) {
+        pauseTimer()
     } else {
-        timerButtonIcon.classList.add('icon--pause')
-        timerButtonIcon.classList.remove('icon--play')
-
-        timerButton.lastChild.textContent = 'Pausar'
-
+        startTimer()
     }
-
 })
 
 
