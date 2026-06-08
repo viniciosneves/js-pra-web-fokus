@@ -2,6 +2,10 @@ const FOCUS_TIME = 25;
 const SHORT_BREAK_TIME = 5;
 const LONG_BREAK_TIME = 15;
 
+// const FOCUS_TIME = 25 * 60;
+// const SHORT_BREAK_TIME = 5 * 60;
+// const LONG_BREAK_TIME = 15 * 60;
+
 const context = {
     '1': FOCUS_TIME,
     '2': SHORT_BREAK_TIME,
@@ -14,7 +18,7 @@ const timerForm = document.querySelector('.timer-card__form')
 const timerButtonIcon = document.querySelector('.timer-card__form .icon')
 const timerButton = timerForm.querySelector('.button')
 
-
+let currentMode = '1'
 let remainingSeconds = FOCUS_TIME;
 let intervalId = null
 
@@ -24,6 +28,10 @@ function startTimer() {
     intervalId = setInterval(() => {
         remainingSeconds--
         timerDisplay.textContent = formatTimer(remainingSeconds)
+        if (remainingSeconds < 0) {
+            pauseTimer()
+            resetTimer(currentMode)
+        }
     }, 1000)
 }
 
@@ -58,6 +66,10 @@ function formatTimer(seconds) {
 
 // 1, 2 ou 3
 export function resetTimer(mode) {
+    currentMode = mode;
+    if (intervalId) {
+        pauseTimer()
+    }
     remainingSeconds = context[mode]
     timerDisplay.textContent = formatTimer(remainingSeconds)
 }
