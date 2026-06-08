@@ -22,6 +22,15 @@ timerForm.addEventListener('submit', (event) => {
     const isRunning = timerButtonIcon.classList.contains('icon--pause')
     console.log('timer esta executando?', isRunning)
 
+    let seconds = 0;
+
+    setInterval(() => {
+        seconds = seconds + 1
+
+        console.log('Tempo decorrido', seconds)
+
+    }, 1000)
+
     if (isRunning) {
         timerButtonIcon.classList.remove('icon--pause')
         timerButtonIcon.classList.add('icon--play')
