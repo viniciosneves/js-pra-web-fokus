@@ -1,4 +1,6 @@
 const form = document.querySelector('.task-form')
+const formLabel = document.querySelector('.task-form__label')
+const todoTextarea = document.querySelector('#task-input')
 const todosList = document.querySelector('.task-list')
 
 // encontrar botão de limpar concluidas
@@ -11,15 +13,24 @@ const menu = document.querySelector('.task-menu')
 const buttonAddTask = document.querySelector('.add-task-button')
 const buttonCancelAddTask = document.querySelector('#btn-cancel')
 
+let editingTodo = null
+
 function toggleForm() {
     form.hidden = !form.hidden
     buttonAddTask.hidden = !buttonAddTask.hidden
 
 }
 
+function resetFormState() {
+    form.reset()
+    formLabel.textContent = 'Adicionando tarefa'
+    editingTodo = null
+}
+
 buttonAddTask.addEventListener('click', toggleForm)
 buttonCancelAddTask.addEventListener('click', () => {
     toggleForm()
+    resetFormState()
     form.reset()
 })
 
@@ -63,22 +74,21 @@ form.addEventListener('submit', (event) => {
 
     const formData = new FormData(form)
 
-    const todo = {
-        id: Date.now(),
-        description: formData.get('task'),
-        completed: false
+    if (editingTodo) {
+        editingTodo.description = formData.get('task')
+    } else {
+        const todo = {
+            id: Date.now(),
+            description: formData.get('task'),
+            completed: false
+        }
+        todos.push(todo);
+    
     }
 
-    const li = renderTodoListItem(todo)
-
-    todosList.appendChild(li);
-
-    todos.push(todo);
-
-    form.reset()
-
-    console.log(todos)
-
+    renderAll()
+    toggleForm()
+    resetFormState()
 })
 
 function renderTodoListItem(todo) {
@@ -121,6 +131,15 @@ function renderTodoListItem(todo) {
     editButton.type = 'button'
     editButton.classList.add('task-list__edit')
     editButton.setAttribute('aria-label', 'Editar tarefa')
+
+    editButton.addEventListener('click', () => {
+        if (form.hidden) {
+            toggleForm()
+        }
+        formLabel.textContent = 'Editando tarefa'
+        todoTextarea.value = todo.description
+        editingTodo = todo
+    })
 
     const editIcon = document.createElement('span')
     editIcon.classList.add('icon', 'icon--edit', 'icon--lg')
