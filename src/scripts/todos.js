@@ -1,21 +1,5 @@
-let todos = [
-    {
-        id: 1,
-        description: 'Estudar JS pra web',
-        completed: true
-    },
-    {
-        id: 2,
-        description: 'Estudar LLMs',
-        completed: false
-    },
-    {
-        id: 3,
-        description: 'Estudar Cursor',
-        completed: false
-    },
-]
-
+let todosFromStorage = localStorage.getItem('todos')
+let todos = todosFromStorage ? JSON.parse(todosFromStorage) : []
 const form = document.querySelector('.task-form')
 const formLabel = document.querySelector('.task-form__label')
 const todoTextarea = document.querySelector('#task-input')
@@ -159,6 +143,7 @@ function renderTodoListItem(todo) {
 }
 
 function renderAll() {
+    localStorage.setItem('todos', JSON.stringify(todos))
     todosList.innerHTML = ''
     todos.forEach(todo => {
         const element = renderTodoListItem(todo)
