@@ -1,8 +1,15 @@
 const form = document.querySelector('.task-form')
-
 const todosList = document.querySelector('.task-list')
 
-const todos = [
+// encontrar botão de limpar concluidas
+// encontrar botão de limpar todas
+// encontrar menu
+const buttonClearCompleted = document.querySelector('#btn-clear-completed')
+const buttonClearAll = document.querySelector('#btn-clear-all')
+const menu = document.querySelector('.task-menu')
+
+
+let todos = [
     {
         id: 1,
         description: 'Estudar JS pra web',
@@ -20,6 +27,25 @@ const todos = [
     },
 ]
 
+
+
+// add event listener do limpar concluidas
+// fechar o menu
+buttonClearCompleted.addEventListener('click', () => {
+    menu.open = false
+    todos = todos.filter(t => !t.completed)
+    todosList.innerHTML = ''
+    renderAll()
+})
+
+// add event listener do limpar todas
+// fechar o menu
+buttonClearAll.addEventListener('click', () => {
+    menu.open = false
+    todos = []
+    todosList.innerHTML = ''
+})
+
 form.addEventListener('submit', (event) => {
 
     event.preventDefault()
@@ -34,7 +60,7 @@ form.addEventListener('submit', (event) => {
 
     const li = renderTodoListItem(todo)
 
-    todosList.innerHTML += li;
+    todosList.appendChild(li);
 
     todos.push(todo);
 
@@ -111,9 +137,11 @@ function renderTodoListItem(todo) {
     // `
 }
 
-todos.forEach(todo => {
-    const element = renderTodoListItem(todo)
+function renderAll() {
+    todos.forEach(todo => {
+        const element = renderTodoListItem(todo)
+        todosList.appendChild(element);
+    })
+}
 
-    todosList.appendChild(element);
-    // criar o elemento usando JS
-})
+renderAll()
