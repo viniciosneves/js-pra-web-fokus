@@ -8,6 +8,21 @@ const buttonClearCompleted = document.querySelector('#btn-clear-completed')
 const buttonClearAll = document.querySelector('#btn-clear-all')
 const menu = document.querySelector('.task-menu')
 
+const buttonAddTask = document.querySelector('.add-task-button')
+const buttonCancelAddTask = document.querySelector('#btn-cancel')
+
+function toggleForm() {
+    form.hidden = !form.hidden
+    buttonAddTask.hidden = !buttonAddTask.hidden
+
+}
+
+buttonAddTask.addEventListener('click', toggleForm)
+buttonCancelAddTask.addEventListener('click', () => {
+    toggleForm()
+    form.reset()
+})
+
 
 let todos = [
     {
