@@ -41,15 +41,11 @@ let todos = [
         completed: false
     },
 ]
-
-
-
 // add event listener do limpar concluidas
 // fechar o menu
 buttonClearCompleted.addEventListener('click', () => {
     menu.open = false
     todos = todos.filter(t => !t.completed)
-    todosList.innerHTML = ''
     renderAll()
 })
 
@@ -102,6 +98,11 @@ function renderTodoListItem(todo) {
 
     statusButton.setAttribute('aria-pressed', todo.completed)
 
+    statusButton.addEventListener('click', () => {
+        todo.completed = !todo.completed
+        renderAll()
+    })
+
     if (todo.completed) {
         statusButton.setAttribute('aria-label', 'Marcar tarefa como concluída')
     } else {
@@ -153,6 +154,7 @@ function renderTodoListItem(todo) {
 }
 
 function renderAll() {
+    todosList.innerHTML = ''
     todos.forEach(todo => {
         const element = renderTodoListItem(todo)
         todosList.appendChild(element);
