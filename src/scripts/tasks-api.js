@@ -35,3 +35,9 @@ export async function  updateTask(id, data) {
     return response.json()
 
 }
+
+export async function deleteTask(id) {
+    return fetch(`${API_URL}/${id}`, {
+        method: 'DELETE'
+    })
+}
