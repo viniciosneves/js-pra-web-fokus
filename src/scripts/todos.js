@@ -13,6 +13,12 @@ const buttonAddTask = document.querySelector('.add-task-button')
 const buttonDeleteTask = document.querySelector('#btn-delete')
 const buttonCancelAddTask = document.querySelector('#btn-cancel')
 
+todosList.addEventListener('click', (event) => {
+
+    console.log('target', event.target)
+    console.log('currentTarget', event.currentTarget)
+})
+
 let editingTodo = null
 
 function toggleForm() {
