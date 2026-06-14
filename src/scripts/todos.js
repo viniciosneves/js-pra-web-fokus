@@ -1,4 +1,4 @@
-import { getTasks, createTask } from "./tasks-api"
+import { getTasks, createTask, updateTask } from "./tasks-api"
 
 let todos = []
 
@@ -63,16 +63,17 @@ function handleClearAll() {
 }
 
 function findTodoFromEvent(event) {
-    const todoId = Number(event.target.closest('[data-todo-id]')?.dataset.todoId)
+    const todoId = event.target.closest('[data-todo-id]')?.dataset.todoId
     return todos.find(t => t.id === todoId)
 }
 
-function handleToggleStatus(event) {
+async function handleToggleStatus(event) {
     const todo = findTodoFromEvent(event)
     if (!todo) return
 
     todo.completed = !todo.completed
-    renderAll()
+    await updateTask(todo.id, todo)
+    loadTasks()
 }
 
 function handleEditTodo(event) {
@@ -113,6 +114,10 @@ form.addEventListener('submit', async (event) => {
 
     if (editingTodo) {
         editingTodo.description = formData.get('task')
+        await updateTask(editingTodo.id, editingTodo)
+        loadTasks()
+        toggleForm()
+        resetFormState()
     } else {
         await createTask(description)
         loadTasks()

@@ -21,3 +21,17 @@ export async function  createTask(description) {
     return response.json()
 
 }
+
+export async function  updateTask(id, data) {
+    
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': ' application/json'
+        },
+        body: JSON.stringify(data)
+    })
+
+    return response.json()
+
+}
