@@ -1,8 +1,14 @@
 const API_URL = 'http://localhost:4242/tasks'
 
 export async function getTasks() {
-    const response = await fetch(API_URL)
-    return response.json()
+    try {
+        const response = await fetch(API_URL)
+        return response.json()
+    } catch (error) {
+        alert('ops! alguma coisa deu errada!')
+        return []
+    }
+
 }
 
 export async function  createTask(description) {
