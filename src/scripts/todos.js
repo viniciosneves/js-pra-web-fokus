@@ -1,30 +1,19 @@
 let todosFromStorage = localStorage.getItem('todos')
 let todos = todosFromStorage ? JSON.parse(todosFromStorage) : []
+const taskBoard = document.querySelector('.task-board')
 const form = document.querySelector('.task-form')
 const formLabel = document.querySelector('.task-form__label')
 const todoTextarea = document.querySelector('#task-input')
 const todosList = document.querySelector('.task-list')
-
-const buttonClearCompleted = document.querySelector('#btn-clear-completed')
-const buttonClearAll = document.querySelector('#btn-clear-all')
 const menu = document.querySelector('.task-menu')
-
 const buttonAddTask = document.querySelector('.add-task-button')
 const buttonDeleteTask = document.querySelector('#btn-delete')
-const buttonCancelAddTask = document.querySelector('#btn-cancel')
-
-todosList.addEventListener('click', (event) => {
-
-    console.log('target', event.target)
-    console.log('currentTarget', event.currentTarget)
-})
 
 let editingTodo = null
 
 function toggleForm() {
     form.hidden = !form.hidden
     buttonAddTask.hidden = !buttonAddTask.hidden
-
 }
 
 function resetFormState() {
@@ -34,36 +23,77 @@ function resetFormState() {
     buttonDeleteTask.hidden = true
 }
 
-buttonAddTask.addEventListener('click', toggleForm)
-buttonCancelAddTask.addEventListener('click', () => {
+function handleCancelForm() {
     toggleForm()
     resetFormState()
     form.reset()
-})
+}
 
-buttonDeleteTask.addEventListener('click', () => {
+function handleDeleteTodo() {
     if (editingTodo) {
         todos = todos.filter(t => t !== editingTodo)
     }
     resetFormState()
     toggleForm()
     renderAll()
-})
+}
 
-buttonClearCompleted.addEventListener('click', () => {
+function handleClearCompleted() {
     menu.open = false
     todos = todos.filter(t => !t.completed)
     renderAll()
-})
+}
 
-buttonClearAll.addEventListener('click', () => {
+function handleClearAll() {
     menu.open = false
     todos = []
     todosList.innerHTML = ''
+}
+
+function findTodoFromEvent(event) {
+    const todoId = Number(event.target.closest('[data-todo-id]')?.dataset.todoId)
+    return todos.find(t => t.id === todoId)
+}
+
+function handleToggleStatus(event) {
+    const todo = findTodoFromEvent(event)
+    if (!todo) return
+
+    todo.completed = !todo.completed
+    renderAll()
+}
+
+function handleEditTodo(event) {
+    const todo = findTodoFromEvent(event)
+    if (!todo) return
+
+    if (form.hidden) {
+        toggleForm()
+    }
+    buttonDeleteTask.hidden = false
+    formLabel.textContent = 'Editando tarefa'
+    todoTextarea.value = todo.description
+    editingTodo = todo
+}
+
+const actions = {
+    'toggle-form': toggleForm,
+    'cancel-form': handleCancelForm,
+    'delete-todo': handleDeleteTodo,
+    'clear-completed': handleClearCompleted,
+    'clear-all': handleClearAll,
+    'toggle-status': handleToggleStatus,
+    'edit-todo': handleEditTodo,
+}
+
+taskBoard.addEventListener('click', (event) => {
+    const action = event.target.closest('[data-action]')?.dataset.action
+    if (action && actions[action]) {
+        actions[action](event)
+    }
 })
 
 form.addEventListener('submit', (event) => {
-
     event.preventDefault()
 
     const formData = new FormData(form)
@@ -76,8 +106,7 @@ form.addEventListener('submit', (event) => {
             description: formData.get('task'),
             completed: false
         }
-        todos.push(todo);
-    
+        todos.push(todo)
     }
 
     renderAll()
@@ -86,7 +115,6 @@ form.addEventListener('submit', (event) => {
 })
 
 function renderTodoListItem(todo) {
-
     const listItem = document.createElement('li')
 
     listItem.classList.add('task-list__item')
@@ -97,15 +125,10 @@ function renderTodoListItem(todo) {
 
     const statusButton = document.createElement('button')
     statusButton.type = 'button'
-
     statusButton.classList.add('task-list__status')
-
+    statusButton.dataset.action = 'toggle-status'
+    statusButton.dataset.todoId = todo.id
     statusButton.setAttribute('aria-pressed', todo.completed)
-
-    statusButton.addEventListener('click', () => {
-        todo.completed = !todo.completed
-        renderAll()
-    })
 
     if (todo.completed) {
         statusButton.setAttribute('aria-label', 'Marcar tarefa como concluída')
@@ -118,22 +141,14 @@ function renderTodoListItem(todo) {
 
     const paragraph = document.createElement('p')
     paragraph.classList.add('task-list__description')
-    paragraph.textContent = todo.description;
+    paragraph.textContent = todo.description
 
     const editButton = document.createElement('button')
     editButton.type = 'button'
     editButton.classList.add('task-list__edit')
+    editButton.dataset.action = 'edit-todo'
+    editButton.dataset.todoId = todo.id
     editButton.setAttribute('aria-label', 'Editar tarefa')
-
-    editButton.addEventListener('click', () => {
-        if (form.hidden) {
-            toggleForm()
-        }
-        buttonDeleteTask.hidden = false
-        formLabel.textContent = 'Editando tarefa'
-        todoTextarea.value = todo.description
-        editingTodo = todo
-    })
 
     const editIcon = document.createElement('span')
     editIcon.classList.add('icon', 'icon--edit', 'icon--lg')
@@ -145,7 +160,7 @@ function renderTodoListItem(todo) {
     listItem.appendChild(paragraph)
     listItem.appendChild(editButton)
 
-    return listItem;
+    return listItem
 }
 
 function renderAll() {
@@ -153,7 +168,7 @@ function renderAll() {
     todosList.innerHTML = ''
     todos.forEach(todo => {
         const element = renderTodoListItem(todo)
-        todosList.appendChild(element);
+        todosList.appendChild(element)
     })
 }
 
